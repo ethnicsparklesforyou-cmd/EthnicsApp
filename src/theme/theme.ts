@@ -13,12 +13,12 @@ export const lightTheme = {
     surfaceElevated: palette.lightSurfaceElevated,
     card: palette.lightSurface,
 
-    primary: palette.primary,          // #7C3AED (Royal Purple)
-    primaryLight: palette.primaryLight,
-    primaryDark: palette.primaryDark,
-    accent: palette.rose,              // #EC4899 (Hot Rose Pink)
-    rose: palette.rose,
-    gold: palette.gold,
+    primary: palette.primary,          // #2E0854 (Royal Velvet Purple)
+    primaryLight: palette.primaryLight,// #4C1D95 (Jewel Amethyst)
+    primaryDark: palette.primaryDark,  // #1E0836 (Midnight Velvet)
+    accent: palette.accent,            // #4C1D95 (Royal Amethyst)
+    rose: palette.rose,                // #3B0764 (Imperial Velvet)
+    gold: palette.gold,                // #D97706 (18K Luxury Gold)
     vanilla: palette.lightSurfaceElevated,
     stone: palette.lightBorder,
 
@@ -52,20 +52,20 @@ export const darkTheme = {
     surfaceElevated: palette.darkSurfaceElevated,
     card: palette.darkSurface,
 
-    primary: '#A855F7',                // Electric Amethyst Neon Purple
-    primaryLight: '#C084FC',           // Radiant Lavender Glow
-    primaryDark: '#7E22CE',            // Deep Royal Purple
-    accent: '#F43F5E',                 // Electric Rose Pink highlight
-    rose: '#F43F5E',
-    gold: '#FBBF24',                   // 18K Sparkling Gold
+    primary: '#4C1D95',                // Radiant Velvet Amethyst
+    primaryLight: '#6B21A8',           // Bright Crystal Amethyst
+    primaryDark: '#1E0836',            // Midnight Deep Purple
+    accent: '#3B0764',                 // Imperial Amethyst
+    rose: '#2E0854',                   // Royal Velvet
+    gold: '#F59E0B',                   // 18K Sparkling Gold
     vanilla: palette.darkSurfaceElevated,
     stone: palette.darkBorder,
 
     textPrimary: palette.darkTextPrimary,
     textSecondary: palette.darkTextSecondary,
     textMuted: palette.darkTextMuted,
-    textOnPrimary: '#08070D',
-    textInverse: '#A855F7',
+    textOnPrimary: '#FFFFFF',
+    textInverse: '#C084FC',
 
     border: palette.darkBorder,
     borderLight: palette.darkBorderSoft,
@@ -74,7 +74,7 @@ export const darkTheme = {
     error: '#F87171',
     warning: '#FBBF24',
     info: '#60A5FA',
-    overlay: 'rgba(0,0,0,0.78)',
+    overlay: 'rgba(11,2,20,0.85)',
     statusBar: palette.darkBg,
     tabBar: palette.darkSurface,
     inputBg: palette.darkSurfaceElevated,

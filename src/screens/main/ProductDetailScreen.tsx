@@ -790,7 +790,7 @@ export function ProductDetailScreen({ navigation, route }: Props) {
                   {
                     borderRadius: radius.lg,
                     opacity: (outOfStock || isMaxInCart) ? 0.6 : 1,
-                    shadowColor: '#EC4899',
+                    shadowColor: '#1E0836',
                     shadowOffset: { width: 0, height: 3 },
                     shadowOpacity: 0.35,
                     shadowRadius: 6,
@@ -1188,7 +1188,7 @@ const styles = StyleSheet.create({
     backgroundColor: '#16151E',
   },
   viewerThumbActive: {
-    borderColor: '#EC4899',
+    borderColor: '#4C1D95',
     borderWidth: 2,
   },
   viewerThumbImg: {

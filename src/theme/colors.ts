@@ -1,35 +1,36 @@
 export const palette = {
-  // Brand core — Royal Amethyst Purple (Light to Dark Gradient Depth), Vibrant Rose Pink & 18K Gold
-  primary: '#7C3AED',        // Vibrant Royal Amethyst Purple
-  primaryLight: '#C084FC',   // Radiant Soft Orchid (Light Purple/Pink Undertone)
-  primaryDark: '#581C87',    // Deep Imperial Velvet Purple (Rich Dark Tone)
-  rose: '#EC4899',           // Hot Rose Pink Accent
-  roseDark: '#BE185D',       // Crimson Rose
-  gold: '#F59E0B',           // 18K Champagne Gold
+  // Brand core — Tarazuri Royal Velvet Dark Purple, Jewel Amethyst & 18K Luxury Gold
+  primary: '#2E0854',        // Royal Velvet Dark Purple (Main brand color from logo)
+  primaryLight: '#4C1D95',   // Jewel Amethyst (Vibrant Velvet Highlight)
+  primaryDark: '#1E0836',    // Midnight Velvet Dark Purple (Logo Deep Base)
+  accent: '#4C1D95',         // Royal Amethyst Jewel Accent
+  rose: '#3B0764',           // Imperial Velvet Purple
+  roseDark: '#1E0836',       // Deep Midnight Velvet
+  gold: '#D97706',           // 18K Luxury Gold (Tarazuri 3D Lettering)
 
-  // Light mode surfaces — crisp modern luxury (DO NOT CHANGE - USER APPROVED)
-  lightBg: '#FBF9FE',
+  // Light mode surfaces — crisp modern luxury with soft crystal lavender undertone
+  lightBg: '#FAF5FF',
   lightSurface: '#FFFFFF',
-  lightSurfaceElevated: '#F5F0FB',
-  lightBorder: '#E9E3F3',
-  lightBorderSoft: '#F3EEFA',
+  lightSurfaceElevated: '#F3E8FF',
+  lightBorder: '#E9D5FF',
+  lightBorderSoft: '#F3E8FF',
 
   // Light mode text
-  lightTextPrimary: '#1E1430',
-  lightTextSecondary: '#544766',
-  lightTextMuted: '#9688AA',
+  lightTextPrimary: '#1E0836',
+  lightTextSecondary: '#3B0764',
+  lightTextMuted: '#6B21A8',
 
-  // Dark mode surfaces — ultra-premium midnight obsidian with royal amethyst glow
-  darkBg: '#08070D',
-  darkSurface: '#120E1F',
-  darkSurfaceElevated: '#1B162C',
-  darkBorder: '#2A2242',
-  darkBorderSoft: '#1E1730',
+  // Dark mode surfaces — ultra-premium midnight obsidian with royal velvet glow
+  darkBg: '#0B0214',
+  darkSurface: '#150527',
+  darkSurfaceElevated: '#1E0836',
+  darkBorder: '#2E0854',
+  darkBorderSoft: '#1E0836',
 
-  // Dark mode text — high-contrast crisp platinum & silver
+  // Dark mode text — high-contrast crisp platinum & lavender
   darkTextPrimary: '#FFFFFF',
-  darkTextSecondary: '#E2E8F0',
-  darkTextMuted: '#94A3B8',
+  darkTextSecondary: '#E9D5FF',
+  darkTextMuted: '#C084FC',
 
   white: '#FFFFFF',
   black: '#08070D',
@@ -40,5 +41,5 @@ export const palette = {
   warning: '#F59E0B',
   info: '#3B82F6',
 
-  overlay: 'rgba(8, 7, 13, 0.75)',
+  overlay: 'rgba(30, 8, 54, 0.78)',
 } as const;

@@ -45,7 +45,7 @@ function HomeTabs() {
           paddingBottom: bottomPadding,
           paddingTop: 8,
           elevation: 16,
-          shadowColor: '#6B5040',
+          shadowColor: '#1E0836',
           shadowOffset: { width: 0, height: -3 },
           shadowOpacity: 0.08,
           shadowRadius: 12,

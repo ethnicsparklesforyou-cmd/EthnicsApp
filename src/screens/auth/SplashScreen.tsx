@@ -122,8 +122,8 @@ export function SplashScreen({ onFinish }: Props) {
             },
           ]}
         >
-          <Text style={styles.brandName}>ETHNIC SPARKLES</Text>
-          <Text style={styles.tagline}>Luxury Fashion Jewellery</Text>
+          <Text style={styles.brandName}>TARAZURI</Text>
+          <Text style={styles.tagline}>presented by EEAS lifestyle</Text>
         </Animated.View>
       </View>
 
@@ -163,7 +163,7 @@ const styles = StyleSheet.create({
     left: 0,
     right: 0,
     bottom: 0,
-    backgroundColor: 'rgba(181, 129, 74, 0.03)',
+    backgroundColor: 'rgba(46, 8, 84, 0.04)',
   },
   gradientOverlay: {
     flex: 1,
@@ -172,28 +172,28 @@ const styles = StyleSheet.create({
   decorCircle: {
     position: 'absolute',
     borderRadius: 999,
-    opacity: 0.05,
+    opacity: 0.06,
   },
   decorCircle1: {
     width: 400,
     height: 400,
     top: -100,
     right: -100,
-    backgroundColor: '#D4A574',
+    backgroundColor: '#3B0764',
   },
   decorCircle2: {
     width: 300,
     height: 300,
     bottom: -80,
     left: -80,
-    backgroundColor: '#D4A574',
+    backgroundColor: '#2E0854',
   },
   decorCircle3: {
     width: 200,
     height: 200,
     top: '50%',
     left: -50,
-    backgroundColor: '#E8C9A0',
+    backgroundColor: '#4C1D95',
   },
   contentWrapper: {
     flex: 1,
@@ -214,14 +214,14 @@ const styles = StyleSheet.create({
     gap: 8,
   },
   brandName: {
-    color: '#1A1A1A',
+    color: '#1E0836',
     fontSize: 24,
     fontWeight: '700',
     letterSpacing: 3,
     textAlign: 'center',
   },
   tagline: {
-    color: '#B5814A',
+    color: '#4C1D95',
     fontSize: 12,
     fontWeight: '500',
     letterSpacing: 2,
@@ -244,7 +244,7 @@ const styles = StyleSheet.create({
     width: 8,
     height: 8,
     borderRadius: 4,
-    backgroundColor: '#D4A574',
+    backgroundColor: '#3B0764',
   },
   dot1: {
     opacity: 0.4,

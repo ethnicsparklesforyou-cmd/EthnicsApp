@@ -26,28 +26,28 @@ export const radius = {
 export const shadow = {
   none: {},
   sm: {
-    shadowColor: '#6B5040',
+    shadowColor: '#1E0836',
     shadowOffset: { width: 0, height: 1 },
     shadowOpacity: 0.07,
     shadowRadius: 4,
     elevation: 2,
   },
   md: {
-    shadowColor: '#6B5040',
+    shadowColor: '#1E0836',
     shadowOffset: { width: 0, height: 4 },
     shadowOpacity: 0.1,
     shadowRadius: 10,
     elevation: 4,
   },
   lg: {
-    shadowColor: '#6B5040',
+    shadowColor: '#1E0836',
     shadowOffset: { width: 0, height: 8 },
     shadowOpacity: 0.12,
     shadowRadius: 20,
     elevation: 8,
   },
   gold: {
-    shadowColor: '#B5814A',
+    shadowColor: '#D97706',
     shadowOffset: { width: 0, height: 4 },
     shadowOpacity: 0.22,
     shadowRadius: 12,

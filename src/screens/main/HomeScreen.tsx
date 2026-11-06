@@ -49,7 +49,7 @@ const CAT_SIZE = 72;
 const VIBE_CHIPS = [
   { id: 'v1', label: 'Minimalist', icon: 'circle-outline', color: '#6C63FF' },
   { id: 'v2', label: 'Bold & Loud', icon: 'flare', color: '#E91E8C' },
-  { id: 'v3', label: 'Vintage', icon: 'clock-outline', color: '#B5814A' },
+  { id: 'v3', label: 'Vintage', icon: 'clock-outline', color: '#D97706' },
   { id: 'v4', label: 'Gifting', icon: 'gift-outline', color: '#00BCD4' },
   { id: 'v5', label: 'Bridal', icon: 'ring', color: '#E53935' },
   { id: 'v6', label: 'Everyday', icon: 'white-balance-sunny', color: '#43A047' },
@@ -161,7 +161,7 @@ function PromoMarquee({
     return (
       <View key={`${keyPrefix}-${item.title}`} style={styles.marqueeItem}>
         <View style={[styles.marqueeIconWrap, isDark && styles.marqueeIconWrapDark]}>
-          <AppIcon name={item.icon as any} color={isDark ? '#EC4899' : '#7C3AED'} size={14} />
+          <AppIcon name={item.icon as any} color={isDark ? '#C084FC' : '#3B0764'} size={14} />
         </View>
         <Text
           numberOfLines={1}
@@ -179,7 +179,7 @@ function PromoMarquee({
           <Text
             numberOfLines={1}
             style={{
-              color: isDark ? '#A78BFA' : '#7C3AED',
+              color: isDark ? '#D8B4FE' : '#4C1D95',
               fontFamily: fontFamily.sansMedium,
               fontSize: 11,
               flexShrink: 0,
@@ -343,7 +343,7 @@ const DiscoveryCard = React.memo(function DiscoveryCard({
         }}
       >
         <Text style={{ color: '#FFFFFF', fontFamily: fontFamily.sansBold, fontSize: 18 }} numberOfLines={1}>
-          {item.name || 'Ethnic Jewellery Piece'}
+          {item.name || 'Tarazuri Jewellery Piece'}
         </Text>
 
         <View style={{ flexDirection: 'row', alignItems: 'baseline', justifyContent: 'space-between', marginTop: 5 }}>
@@ -712,9 +712,9 @@ function AdModal({ visible, onClose, colors, fontFamily, fontSize, radius, produ
 
           {/* Modal Header */}
           <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', paddingHorizontal: 22, paddingTop: 4 }}>
-            <View style={{ flexDirection: 'row', alignItems: 'center', gap: 5, backgroundColor: isDark ? 'rgba(124, 58, 237, 0.18)' : '#F5EEFF', borderColor: isDark ? 'rgba(192, 132, 252, 0.35)' : 'rgba(124, 58, 237, 0.20)', borderWidth: 1, paddingHorizontal: 12, paddingVertical: 5, borderRadius: 16 }}>
-              <AppIcon name="star-four-points" size={11} color={isDark ? '#C084FC' : '#7C3AED'} />
-              <Text style={{ color: isDark ? '#C084FC' : '#7C3AED', fontFamily: fontFamily.sansBold, fontSize: 10, letterSpacing: 1.5 }}>
+            <View style={{ flexDirection: 'row', alignItems: 'center', gap: 5, backgroundColor: isDark ? 'rgba(76, 29, 149, 0.22)' : '#F5EEFF', borderColor: isDark ? 'rgba(192, 132, 252, 0.35)' : 'rgba(59, 7, 100, 0.20)', borderWidth: 1, paddingHorizontal: 12, paddingVertical: 5, borderRadius: 16 }}>
+              <AppIcon name="star-four-points" size={11} color={isDark ? '#C084FC' : '#3B0764'} />
+              <Text style={{ color: isDark ? '#C084FC' : '#3B0764', fontFamily: fontFamily.sansBold, fontSize: 10, letterSpacing: 1.5 }}>
                 STYLE MATCH
               </Text>
             </View>
@@ -973,17 +973,17 @@ function AdModal({ visible, onClose, colors, fontFamily, fontSize, radius, produ
                   borderRadius: 29,
                   backgroundColor: isDark ? '#2D1124' : '#FFF0F6',
                   borderWidth: 1.5,
-                  borderColor: isDark ? 'rgba(236, 72, 153, 0.40)' : 'rgba(236, 72, 153, 0.25)',
+                  borderColor: isDark ? 'rgba(76, 29, 149, 0.40)' : 'rgba(59, 7, 100, 0.25)',
                   alignItems: 'center',
                   justifyContent: 'center',
-                  shadowColor: '#EC4899',
+                  shadowColor: '#1E0836',
                   shadowOffset: { width: 0, height: 4 },
                   shadowOpacity: isDark ? 0.45 : 0.20,
                   shadowRadius: 12,
                   elevation: 5,
                 }}
               >
-                <AppIcon name="cards-heart" size={26} color="#EC4899" />
+                <AppIcon name="cards-heart" size={26} color={isDark ? '#C084FC' : '#3B0764'} />
               </TouchableOpacity>
             </Animated.View>
           </View>
@@ -1214,9 +1214,9 @@ function HorizontalProductRow({
       <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', paddingHorizontal: spacing[4], marginBottom: 12 }}>
         <View style={{ flex: 1, paddingRight: 8 }}>
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: 5, marginBottom: 3 }}>
-            <View style={{ backgroundColor: isDark ? 'rgba(124,58,237,0.2)' : '#EDE9FE', paddingHorizontal: 8, paddingVertical: 2.5, borderRadius: 8, borderWidth: 1, borderColor: isDark ? 'rgba(167,139,250,0.3)' : 'rgba(124,58,237,0.2)', flexDirection: 'row', alignItems: 'center', gap: 4 }}>
-              <AppIcon name="star-four-points" size={11} color={isDark ? '#C4B5FD' : '#7C3AED'} />
-              <Text style={{ color: isDark ? '#DDD6FE' : '#6D28D9', fontFamily: fontFamily.sansBold, fontSize: 9.5, letterSpacing: 1.2 }}>
+            <View style={{ backgroundColor: isDark ? 'rgba(76,29,149,0.2)' : '#EDE9FE', paddingHorizontal: 8, paddingVertical: 2.5, borderRadius: 8, borderWidth: 1, borderColor: isDark ? 'rgba(167,139,250,0.3)' : 'rgba(59,7,100,0.2)', flexDirection: 'row', alignItems: 'center', gap: 4 }}>
+              <AppIcon name="star-four-points" size={11} color={isDark ? '#C4B5FD' : '#3B0764'} />
+              <Text style={{ color: isDark ? '#DDD6FE' : '#3B0764', fontFamily: fontFamily.sansBold, fontSize: 9.5, letterSpacing: 1.2 }}>
                 CURATED SPOTLIGHT
               </Text>
             </View>
@@ -1240,15 +1240,15 @@ function HorizontalProductRow({
             backgroundColor: isDark ? 'rgba(255,255,255,0.08)' : '#FFFFFF',
             borderWidth: 1,
             borderColor: isDark ? 'rgba(255,255,255,0.12)' : 'rgba(0,0,0,0.06)',
-            shadowColor: '#7C3AED',
+            shadowColor: '#1E0836',
             shadowOffset: { width: 0, height: 2 },
             shadowOpacity: isDark ? 0.2 : 0.05,
             shadowRadius: 4,
             elevation: 2,
           }}
         >
-          <Text style={{ color: '#7C3AED', fontFamily: fontFamily.sansBold, fontSize: 11.5 }}>View All</Text>
-          <AppIcon name="arrow-right" size={12} color="#7C3AED" />
+          <Text style={{ color: colors.primary, fontFamily: fontFamily.sansBold, fontSize: 11.5 }}>View All</Text>
+          <AppIcon name="arrow-right" size={12} color={colors.primary} />
         </TouchableOpacity>
       </View>
 
@@ -1322,10 +1322,10 @@ const LUXURY_CATEGORY_THEMES = [
     badge: 'EXCLUSIVE',
     bgLight: '#F6F2FF',
     bgDark: '#160C26',
-    borderLight: 'rgba(124, 58, 237, 0.28)',
+    borderLight: 'rgba(59, 7, 100, 0.28)',
     borderDark: 'rgba(167, 139, 250, 0.35)',
-    accent: '#7C3AED',
-    iconBgLight: 'rgba(124, 58, 237, 0.14)',
+    accent: '#3B0764',
+    iconBgLight: 'rgba(59, 7, 100, 0.14)',
     iconBgDark: 'rgba(167, 139, 250, 0.22)',
   },
   {
@@ -1858,7 +1858,7 @@ export function HomeScreen({ navigation }: Props) {
   const loadInitial = useCallback(async () => {
     try {
       const [banRes, catRes, prodsRes, sectionsRes, promoRes] = await Promise.allSettled([
-        fetchActiveBanners(),
+        fetchActiveBanners('Tarazuri'),
         fetchCategories(),
         fetchProducts({ page: 1, limit: 32, sortBy: 'createAt', sortOrder: 'DESC' }),
         fetchAllHomeSections('retail'),
@@ -2008,18 +2008,18 @@ export function HomeScreen({ navigation }: Props) {
       icon: 'star-four-points',
       title: 'Designer Jewellery Collections',
       subtitle: 'Handcrafted fashion jewellery & trending accessories',
-      bgLight: '#F7F2FF',
+      bgLight: '#FAF5FF',
       bgDark: '#120A24',
-      badgeColor: '#7C3AED',
+      badgeColor: '#3B0764',
     },
     {
       badge: 'CONTEMPORARY',
       icon: 'heart-outline',
       title: 'Contemporary Statement Jewels',
       subtitle: 'Modern fashion jewellery & trendy everyday accents',
-      bgLight: '#FFF0F6',
-      bgDark: '#200816',
-      badgeColor: '#EC4899',
+      bgLight: '#FAF5FF',
+      bgDark: '#1E0836',
+      badgeColor: '#4C1D95',
     },
     {
       badge: 'EVERYDAY WEAR',
@@ -2105,7 +2105,7 @@ export function HomeScreen({ navigation }: Props) {
                   padding: 2.5,
                   alignItems: 'center',
                   justifyContent: 'center',
-                  shadowColor: '#EC4899',
+                  shadowColor: '#1E0836',
                   shadowOffset: { width: 0, height: 3 },
                   shadowOpacity: isDark ? 0.45 : 0.25,
                   shadowRadius: 6,
@@ -2124,7 +2124,7 @@ export function HomeScreen({ navigation }: Props) {
                 >
                   <Text
                     style={{
-                      color: isDark ? '#E9D5FF' : '#7C3AED',
+                      color: isDark ? '#E9D5FF' : '#3B0764',
                       fontFamily: fontFamily.sansBold,
                       fontSize: 18,
                     }}
@@ -2133,13 +2133,13 @@ export function HomeScreen({ navigation }: Props) {
                   </Text>
                 </View>
               </AppGradient>
-              <View style={[styles.avatarVipBadge, { backgroundColor: '#EC4899' }]}>
+              <View style={[styles.avatarVipBadge, { backgroundColor: '#4C1D95' }]}>
                 <AppIcon name="star" size={7} color="#FFF" />
               </View>
             </TouchableOpacity>
 
             <View style={{ justifyContent: 'center', flex: 1 }}>
-              <Text style={[styles.greetingSub, { color: isDark ? '#C4B5FD' : '#7C3AED', fontFamily: fontFamily.sansMedium }]}>
+              <Text style={[styles.greetingSub, { color: isDark ? '#C4B5FD' : '#3B0764', fontFamily: fontFamily.sansMedium }]}>
                 {getGreeting()}
               </Text>
               <Text style={[styles.greetingTitle, { color: colors.textPrimary, fontFamily: fontFamily.sansBold }]} numberOfLines={1}>
@@ -2151,16 +2151,16 @@ export function HomeScreen({ navigation }: Props) {
                 style={[
                   styles.locationChip,
                   {
-                    backgroundColor: isDark ? 'rgba(124,58,237,0.15)' : 'rgba(124,58,237,0.08)',
-                    borderColor: isDark ? 'rgba(167,139,250,0.30)' : 'rgba(124,58,237,0.22)',
+                    backgroundColor: isDark ? 'rgba(76,29,149,0.18)' : 'rgba(59,7,100,0.08)',
+                    borderColor: isDark ? 'rgba(167,139,250,0.30)' : 'rgba(59,7,100,0.22)',
                   },
                 ]}
               >
-                <AppIcon name="map-marker" size={10} color={isDark ? '#C4B5FD' : '#7C3AED'} />
+                <AppIcon name="map-marker" size={10} color={isDark ? '#C4B5FD' : '#3B0764'} />
                 <Text style={[styles.locationText, { color: colors.textSecondary, fontFamily: fontFamily.sansMedium }]} numberOfLines={1}>
                   {locationLabel}
                 </Text>
-                <AppIcon name="chevron-down" size={10} color={isDark ? '#C4B5FD' : '#7C3AED'} />
+                <AppIcon name="chevron-down" size={10} color={isDark ? '#C4B5FD' : '#3B0764'} />
               </TouchableOpacity>
             </View>
           </View>
@@ -2174,7 +2174,7 @@ export function HomeScreen({ navigation }: Props) {
                   styles.themeCapsuleLuxury,
                   {
                     backgroundColor: isDark ? 'rgba(24, 16, 42, 0.95)' : 'rgba(245, 238, 255, 0.95)',
-                    borderColor: isDark ? 'rgba(165, 180, 252, 0.35)' : 'rgba(124, 58, 237, 0.35)',
+                    borderColor: isDark ? 'rgba(165, 180, 252, 0.35)' : 'rgba(59, 7, 100, 0.35)',
                   },
                 ]}
               >
@@ -2184,8 +2184,8 @@ export function HomeScreen({ navigation }: Props) {
                     {
                       backgroundColor: isDark ? '#2E1A47' : '#FFFFFF',
                       transform: [{ translateX: thumbPos }],
-                      shadowColor: isDark ? '#A78BFA' : '#7C3AED',
-                      borderColor: isDark ? 'rgba(165,180,252,0.45)' : 'rgba(124,58,237,0.30)',
+                      shadowColor: isDark ? '#A78BFA' : '#1E0836',
+                      borderColor: isDark ? 'rgba(165,180,252,0.45)' : 'rgba(59,7,100,0.30)',
                     },
                   ]}
                 >
@@ -2193,7 +2193,7 @@ export function HomeScreen({ navigation }: Props) {
                     <AppIcon
                       name={isDark ? 'weather-night' : 'weather-sunny'}
                       size={14}
-                      color={isDark ? '#C4B5FD' : '#7C3AED'}
+                      color={isDark ? '#C4B5FD' : '#3B0764'}
                     />
                   </Animated.View>
                 </Animated.View>
@@ -2241,8 +2241,8 @@ export function HomeScreen({ navigation }: Props) {
                 <AppIcon name="close-circle" size={16} color={colors.textMuted} />
               </TouchableOpacity>
             ) : null}
-            <View style={[styles.searchFilterBtn, { backgroundColor: isDark ? 'rgba(124,58,237,0.25)' : 'rgba(124,58,237,0.12)' }]}>
-              <AppIcon name="tune-variant" size={15} color={isDark ? '#C4B5FD' : '#7C3AED'} />
+            <View style={[styles.searchFilterBtn, { backgroundColor: isDark ? 'rgba(76,29,149,0.25)' : 'rgba(59,7,100,0.12)' }]}>
+              <AppIcon name="tune-variant" size={15} color={isDark ? '#C4B5FD' : '#3B0764'} />
             </View>
           </TouchableOpacity>
         </View>
@@ -2273,7 +2273,7 @@ export function HomeScreen({ navigation }: Props) {
                         padding: 2.5,
                         alignItems: 'center',
                         justifyContent: 'center',
-                        shadowColor: '#EC4899',
+                        shadowColor: '#1E0836',
                         shadowOffset: { width: 0, height: 3 },
                         shadowOpacity: isDark ? 0.45 : 0.22,
                         shadowRadius: 7,
@@ -2372,7 +2372,7 @@ export function HomeScreen({ navigation }: Props) {
                         key={i}
                         style={[
                           styles.dot,
-                          { backgroundColor: i === bannerIdx ? '#7C3AED' : 'rgba(255,255,255,0.5)', width: i === bannerIdx ? 18 : 6 },
+                          { backgroundColor: i === bannerIdx ? '#3B0764' : 'rgba(255,255,255,0.5)', width: i === bannerIdx ? 18 : 6 },
                         ]}
                       />
                     ))}
@@ -2385,7 +2385,7 @@ export function HomeScreen({ navigation }: Props) {
             {newArrivals.length > 0 && (
               <View style={[styles.premiumSection, { marginTop: spacing[6] }]}>
                 <View style={[styles.newArrivalsBg, isDark && styles.newArrivalsBgDark]}>
-                  <View style={[styles.ambientOrb1, { backgroundColor: isDark ? '#7C3AED' : '#C4B5FD' }]} />
+                  <View style={[styles.ambientOrb1, { backgroundColor: isDark ? '#4C1D95' : '#C4B5FD' }]} />
                   <View style={[styles.ambientOrb2, { backgroundColor: isDark ? '#4F46E5' : '#DDD6FE' }]} />
                   <View style={styles.bgGradientOverlay} />
 
@@ -2393,7 +2393,7 @@ export function HomeScreen({ navigation }: Props) {
                     <View style={{ flex: 1, paddingRight: 8 }}>
                       <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6, marginBottom: 4 }}>
                         <View style={{ backgroundColor: isDark ? 'rgba(99,102,241,0.2)' : '#EDE9FE', paddingHorizontal: 9, paddingVertical: 3.5, borderRadius: 12, flexDirection: 'row', alignItems: 'center', gap: 4, borderWidth: 1, borderColor: isDark ? 'rgba(129,140,248,0.3)' : 'rgba(99,102,241,0.2)' }}>
-                          <AppIcon name="star-four-points" size={12} color={isDark ? '#A5B4FC' : '#6366F1'} />
+                          <AppIcon name="star-four-points" size={12} color={isDark ? '#A5B4FC' : '#4F46E5'} />
                           <Text style={{ color: isDark ? '#C7D2FE' : '#4F46E5', fontFamily: fontFamily.sansBold, fontSize: 9.5, letterSpacing: 1.2 }}>
                             JUST DROPPED
                           </Text>
@@ -2418,7 +2418,7 @@ export function HomeScreen({ navigation }: Props) {
                           paddingHorizontal: 14,
                           paddingVertical: 8,
                           borderRadius: 22,
-                          shadowColor: '#EC4899',
+                          shadowColor: '#1E0836',
                           shadowOffset: { width: 0, height: 3 },
                           shadowOpacity: 0.35,
                           shadowRadius: 6,
@@ -2515,11 +2515,11 @@ export function HomeScreen({ navigation }: Props) {
                         flexDirection: 'row',
                         alignItems: 'center',
                         gap: 5,
-                        backgroundColor: isDark ? '#D97706' : '#B5814A',
+                        backgroundColor: '#D97706',
                         paddingHorizontal: 14,
                         paddingVertical: 8,
                         borderRadius: 22,
-                        shadowColor: '#B5814A',
+                        shadowColor: '#D97706',
                         shadowOffset: { width: 0, height: 3 },
                         shadowOpacity: 0.35,
                         shadowRadius: 6,
@@ -2675,7 +2675,7 @@ export function HomeScreen({ navigation }: Props) {
                 }}
               >
                 <View style={{ flex: 1, paddingRight: 10 }}>
-                  <View style={{ backgroundColor: '#7C3AED', paddingHorizontal: 8, paddingVertical: 3, borderRadius: 10, alignSelf: 'flex-start', marginBottom: 4 }}>
+                  <View style={{ backgroundColor: '#3B0764', paddingHorizontal: 8, paddingVertical: 3, borderRadius: 10, alignSelf: 'flex-start', marginBottom: 4 }}>
                     <Text style={{ color: '#FFF', fontFamily: fontFamily.sansBold, fontSize: 9, letterSpacing: 1.5 }}>TRENDING NOW</Text>
                   </View>
                   <Text style={{ color: colors.textPrimary, fontFamily: fontFamily.sansBold, fontSize: 17, letterSpacing: -0.3 }}>
@@ -2685,7 +2685,7 @@ export function HomeScreen({ navigation }: Props) {
                     Flat 20% OFF on bridal necklaces & earring sets
                   </Text>
                 </View>
-                <View style={{ backgroundColor: '#7C3AED', width: 36, height: 36, borderRadius: 18, alignItems: 'center', justifyContent: 'center' }}>
+                <View style={{ backgroundColor: '#3B0764', width: 36, height: 36, borderRadius: 18, alignItems: 'center', justifyContent: 'center' }}>
                   <AppIcon name="arrow-right" size={16} color="#FFF" />
                 </View>
               </TouchableOpacity>
@@ -2755,7 +2755,7 @@ export function HomeScreen({ navigation }: Props) {
               borderRadius: 26,
               alignItems: 'center',
               justifyContent: 'center',
-              shadowColor: '#EC4899',
+              shadowColor: '#1E0836',
               shadowOffset: { width: 0, height: 4 },
               shadowOpacity: 0.45,
               shadowRadius: 8,
@@ -2852,7 +2852,7 @@ const styles = StyleSheet.create({
     padding: 2.5,
     alignItems: 'center',
     justifyContent: 'center',
-    shadowColor: '#B5814A',
+    shadowColor: '#1E0836',
     shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.25,
     shadowRadius: 5,
@@ -2969,7 +2969,7 @@ const styles = StyleSheet.create({
     borderRadius: 22,
     borderWidth: 1.2,
     gap: 10,
-    shadowColor: '#B5814A',
+    shadowColor: '#1E0836',
     shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.1,
     shadowRadius: 6,
@@ -3362,7 +3362,7 @@ const styles = StyleSheet.create({
     width: 3,
     height: 32,
     borderRadius: 2,
-    backgroundColor: '#D4A574',
+    backgroundColor: '#D97706',
   },
   videoRowTitle: {
     color: '#F3F3F7',
@@ -3442,7 +3442,7 @@ const styles = StyleSheet.create({
     width: 20,
     height: 6,
     borderRadius: 3,
-    backgroundColor: '#D4A574',
+    backgroundColor: '#D97706',
   },
 
   // Ad Modal

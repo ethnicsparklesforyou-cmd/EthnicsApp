@@ -422,7 +422,7 @@ export function OrderDetailScreen({ navigation, route }: Props) {
                 styles.downloadBtn,
                 {
                   borderRadius: radius.lg,
-                  shadowColor: '#EC4899',
+                  shadowColor: '#1E0836',
                   shadowOffset: { width: 0, height: 3 },
                   shadowOpacity: 0.28,
                   shadowRadius: 8,

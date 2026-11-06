@@ -14,7 +14,7 @@ type Props = { product: any; onPress: () => void };
 const PRODUCT_BADGES = [
   { label: 'BESTSELLER', bg: '#BE123C' },
   { label: 'FEATURED', bg: '#D97706' },
-  { label: 'TRENDING', bg: '#7C3AED' },
+  { label: 'TRENDING', bg: '#3B0764' },
 ];
 
 const MEMORY_LOADED_IMAGES = new Set<string>();
@@ -76,11 +76,11 @@ function ProductCardComponent({ product, onPress }: Props) {
     const t = tag.trim().toUpperCase();
     if (t === 'BESTSELLER' || t === 'BEST SELLER') return { label: 'BESTSELLER', bg: '#BE123C' };
     if (t === 'FEATURED') return { label: 'FEATURED', bg: '#D97706' };
-    if (t === 'TRENDING') return { label: 'TRENDING', bg: '#7C3AED' };
+    if (t === 'TRENDING') return { label: 'TRENDING', bg: '#3B0764' };
     if (t === 'HOT' || t === 'HOT DEAL') return { label: 'HOT', bg: '#DC2626' };
     if (t === 'NEW' || t === 'NEW ARRIVAL') return { label: 'NEW', bg: '#059669' };
     if (t === 'EXCLUSIVE') return { label: 'EXCLUSIVE', bg: '#0D9488' };
-    return { label: t, bg: '#7C3AED' };
+    return { label: t, bg: '#3B0764' };
   };
 
   // Rotating Badge state & animation (every 3 seconds) for products without custom tag

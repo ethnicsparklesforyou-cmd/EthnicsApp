@@ -667,7 +667,7 @@ export function CartScreen({ navigation }: Props) {
                       styles.checkoutBtn,
                       {
                         borderRadius: radius.xl,
-                        shadowColor: '#EC4899',
+                        shadowColor: '#1E0836',
                         shadowOffset: { width: 0, height: 4 },
                         shadowOpacity: 0.35,
                         shadowRadius: 8,

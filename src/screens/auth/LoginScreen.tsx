@@ -3,12 +3,14 @@ import React, { useEffect, useRef, useState } from 'react';
 import {
   Animated,
   Easing,
+  Keyboard,
   KeyboardAvoidingView,
   Platform,
   ScrollView,
   StyleSheet,
   Text,
   TouchableOpacity,
+  TouchableWithoutFeedback,
   View,
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -52,6 +54,7 @@ export function LoginScreen({ navigation: _navigation }: Props) {
   // Sheet animation
   const slideY = useRef(new Animated.Value(600)).current;
   const backdropOpacity = useRef(new Animated.Value(0)).current;
+  const isDismissing = useRef(false);
 
   useEffect(() => {
     Animated.parallel([
@@ -129,37 +132,49 @@ export function LoginScreen({ navigation: _navigation }: Props) {
     finally { setLoading(false); }
   };
 
-  const handleDismiss = () => {
-    if (_navigation.canGoBack()) {
-      _navigation.goBack();
-    } else {
-      _navigation.getParent()?.navigate('Main' as never);
+  const dismissModal = () => {
+    try {
+      const parentNav = _navigation.getParent();
+      if (_navigation.canGoBack()) {
+        _navigation.goBack();
+      } else if (parentNav?.canGoBack()) {
+        parentNav.goBack();
+      } else if (parentNav) {
+        parentNav.reset({
+          index: 0,
+          routes: [{ name: 'Main' as never }],
+        });
+      } else {
+        _navigation.navigate('Main' as never);
+      }
+    } catch (e) {
+      console.warn('Failed to dismiss auth modal', e);
     }
   };
 
-  const isB2bAccount = (userData: any): boolean => {
-    if (!userData) return false;
-    const role = Number(userData.userRole ?? userData.role ?? 0);
-    const roleName = String(userData.roleName ?? userData.role_name ?? userData.type ?? '').toLowerCase();
-    return role === 2 || roleName === 'b2b' || roleName === 'business';
+  const handleDismiss = () => {
+    if (isDismissing.current) return;
+    isDismissing.current = true;
+    Keyboard.dismiss();
+    Animated.parallel([
+      Animated.timing(slideY, { toValue: 600, duration: 250, easing: Easing.in(Easing.cubic), useNativeDriver: true }),
+      Animated.timing(backdropOpacity, { toValue: 0, duration: 220, useNativeDriver: true }),
+    ]).start(() => {
+      dismissModal();
+    });
   };
 
-  const handleRegister = async (accountType: 'retail' | 'b2b') => {
+  const handleRegister = async (accountType: 'retail' | 'b2b' = 'retail') => {
     const clean = sanitizePhone(phone, selectedCountry.dial_code);
     try {
       const res = await registerWithPhone({
         phone: clean,
         countryCode: selectedCountry.dial_code,
-        accountType,
+        accountType: 'retail',
+        portal: 'retail',
       });
       const payload = (res.json as any)?.data;
       if (res.ok && payload?.user && payload?.token) {
-        if (isB2bAccount(payload.user)) {
-          setError('This mobile number is registered as a Business (B2B) account. Please use the Ethnic B2B App to sign in.');
-          setLoading(false);
-          otpRef.current?.reset();
-          return;
-        }
         await migrateCart(payload.user.id);
         await login(payload.user, payload.token);
         handleDismiss();
@@ -186,15 +201,11 @@ export function LoginScreen({ navigation: _navigation }: Props) {
         countryCode: selectedCountry.dial_code,
         otpCode: otp,
         isLoginAuth: true,
+        portal: 'retail',
+        accountType: 'retail',
       });
       const payload = (res.json as any)?.data;
       if (res.ok && payload?.isExist && payload?.user && payload?.token) {
-        if (isB2bAccount(payload.user)) {
-          setError('This mobile number is registered as a Business (B2B) account. Please use the Ethnic B2B App to sign in.');
-          setLoading(false);
-          otpRef.current?.reset();
-          return;
-        }
         await migrateCart(payload.user.id);
         await login(payload.user, payload.token);
         handleDismiss();
@@ -211,7 +222,7 @@ export function LoginScreen({ navigation: _navigation }: Props) {
       const demoUser = {
         id: 99998,
         name: 'Demo Customer',
-        email: 'demo.customer@ethnicsparkles.com',
+        email: 'demo.customer@tarazuri.com',
         phone: clean,
         userRole: 1,
         roleName: 'retail',
@@ -261,7 +272,9 @@ export function LoginScreen({ navigation: _navigation }: Props) {
       </View>
 
       {/* Backdrop */}
-      <Animated.View style={[StyleSheet.absoluteFill, styles.backdrop, { opacity: backdropOpacity }]} />
+      <TouchableWithoutFeedback onPress={handleDismiss} accessible={false}>
+        <Animated.View style={[StyleSheet.absoluteFill, styles.backdrop, { opacity: backdropOpacity }]} />
+      </TouchableWithoutFeedback>
 
       {/* Bottom sheet */}
       <KeyboardAvoidingView

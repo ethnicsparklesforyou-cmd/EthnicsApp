@@ -34,11 +34,11 @@ export function AccountScreen({ navigation }: Props) {
   const [deletingAccount, setDeletingAccount] = useState(false);
 
   const name = user?.name?.trim() || 'Guest User';
-  const phone = user?.phone || '';
+  const phone = user?.phone ? String(user.phone).replace(/^[RB]_/, '').trim() : '';
   const roleLabel = user?.userRole === 2 ? 'Business Account' : 'Retail Account';
 
   const handleWhatsAppSupport = async () => {
-    const message = encodeURIComponent('Hello Ethnic Sparkles, I need help with my account/orders.');
+    const message = encodeURIComponent('Hello Tarazuri, I need help with my account/orders.');
     const whatsappUrl = `whatsapp://send?phone=${SUPPORT_PHONE}&text=${message}`;
     const webUrl = `https://wa.me/${SUPPORT_PHONE}?text=${message}`;
 
@@ -78,7 +78,7 @@ export function AccountScreen({ navigation }: Props) {
             <AppIcon name="account-circle-outline" color={colors.primary} size={50} />
           </View>
           <Text style={{ color: colors.textPrimary, fontFamily: fontFamily.sansBold, fontSize: fontSize['2xl'], marginTop: 20, textAlign: 'center' }}>
-            Welcome to Ethnic Retail
+            Welcome to Tarazuri
           </Text>
           <Text style={{ color: colors.textMuted, fontFamily: fontFamily.sans, fontSize: fontSize.sm, marginTop: 8, textAlign: 'center', lineHeight: 22 }}>
             Sign in to access orders, wishlist, saved addresses and exclusive member benefits.
@@ -121,7 +121,7 @@ export function AccountScreen({ navigation }: Props) {
           style={[
             styles.heroCard,
             {
-              shadowColor: '#EC4899',
+              shadowColor: '#1E0836',
               shadowOffset: { width: 0, height: 4 },
               shadowOpacity: 0.35,
               shadowRadius: 10,
@@ -244,7 +244,7 @@ export function AccountScreen({ navigation }: Props) {
 
         {/* App version */}
         <Text style={{ color: colors.textMuted, fontFamily: fontFamily.sans, fontSize: fontSize.xs, textAlign: 'center', marginTop: 24 }}>
-          Ethnic Sparkles Retail v1.0.11 · EEAS Lifestyle
+          Tarazuri v1.0.12 · Presented by EEAS Lifestyle
         </Text>
 
       </ScrollView>
