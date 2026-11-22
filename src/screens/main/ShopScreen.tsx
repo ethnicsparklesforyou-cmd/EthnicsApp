@@ -19,6 +19,7 @@ import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import type { RouteProp } from '@react-navigation/native';
 import type { MainStackParamList, TabParamList } from '../../navigation/types';
 
+import { bx } from '../../theme/brand';
 type Props = {
   navigation: NativeStackNavigationProp<MainStackParamList, 'HomeTabs'>;
   route: RouteProp<TabParamList, 'Shop'>;
@@ -78,7 +79,7 @@ const CategoryItem = React.memo(({ item, index, isSelected, onSelect, colors, fo
             padding: 2.5,
             alignItems: 'center',
             justifyContent: 'center',
-            shadowColor: '#1E0836',
+            shadowColor: bx('#1E0836'),
             shadowOffset: { width: 0, height: 3 },
             shadowOpacity: isDark ? 0.45 : 0.22,
             shadowRadius: 7,
@@ -93,7 +94,7 @@ const CategoryItem = React.memo(({ item, index, isSelected, onSelect, colors, fo
               backgroundColor: colors.surface,
               overflow: 'hidden',
               borderWidth: 1.5,
-              borderColor: isDark ? '#140E22' : '#FFFFFF',
+              borderColor: isDark ? bx('#140E22') : '#FFFFFF',
               alignItems: 'center',
               justifyContent: 'center',
             }}
@@ -115,7 +116,7 @@ const CategoryItem = React.memo(({ item, index, isSelected, onSelect, colors, fo
             alignItems: 'center',
             justifyContent: 'center',
             borderWidth: 1.5,
-            borderColor: isDark ? '#2A2242' : '#E9E3F3',
+            borderColor: isDark ? bx('#2A2242') : bx('#E9E3F3'),
             backgroundColor: colors.surfaceElevated,
           }}
         >
@@ -446,7 +447,7 @@ export function ShopScreen({ navigation, route }: Props) {
               backgroundColor: colors.surface,
               borderColor: colors.border,
               borderRadius: radius.lg,
-              shadowColor: '#1E0836',
+              shadowColor: bx('#1E0836'),
               shadowOffset: { width: 0, height: 8 },
               shadowOpacity: 0.15,
               shadowRadius: 12,

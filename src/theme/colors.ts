@@ -1,4 +1,7 @@
-export const palette = {
+import { brandPalette } from './brand';
+
+// Brand colours follow the theme managed in Admin → Theme & Colors (status colours stay fixed).
+export const palette = brandPalette({
   // Brand core — Tarazuri Royal Velvet Dark Purple, Jewel Amethyst & 18K Luxury Gold
   primary: '#2E0854',        // Royal Velvet Dark Purple (Main brand color from logo)
   primaryLight: '#4C1D95',   // Jewel Amethyst (Vibrant Velvet Highlight)
@@ -42,4 +45,4 @@ export const palette = {
   info: '#3B82F6',
 
   overlay: 'rgba(30, 8, 54, 0.78)',
-} as const;
+} as const, ['success', 'error', 'warning', 'info']);

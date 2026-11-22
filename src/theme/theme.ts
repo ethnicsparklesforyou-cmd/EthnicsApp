@@ -2,6 +2,7 @@ import { palette } from './colors';
 import { fontFamily, fontSize, fontWeight, letterSpacing } from './typography';
 import { radius, shadow, spacing } from './spacing';
 
+import { bx } from './brand';
 const baseTheme = { spacing, radius, shadow, fontFamily, fontSize, fontWeight, letterSpacing };
 
 export const lightTheme = {
@@ -52,12 +53,12 @@ export const darkTheme = {
     surfaceElevated: palette.darkSurfaceElevated,
     card: palette.darkSurface,
 
-    primary: '#4C1D95',                // Radiant Velvet Amethyst
-    primaryLight: '#6B21A8',           // Bright Crystal Amethyst
-    primaryDark: '#1E0836',            // Midnight Deep Purple
-    accent: '#3B0764',                 // Imperial Amethyst
-    rose: '#2E0854',                   // Royal Velvet
-    gold: '#F59E0B',                   // 18K Sparkling Gold
+    primary: bx('#4C1D95'),                // Radiant Velvet Amethyst
+    primaryLight: bx('#6B21A8'),           // Bright Crystal Amethyst
+    primaryDark: bx('#1E0836'),            // Midnight Deep Purple
+    accent: bx('#3B0764'),                 // Imperial Amethyst
+    rose: bx('#2E0854'),                   // Royal Velvet
+    gold: bx('#F59E0B'),                   // 18K Sparkling Gold
     vanilla: palette.darkSurfaceElevated,
     stone: palette.darkBorder,
 
@@ -65,16 +66,16 @@ export const darkTheme = {
     textSecondary: palette.darkTextSecondary,
     textMuted: palette.darkTextMuted,
     textOnPrimary: '#FFFFFF',
-    textInverse: '#C084FC',
+    textInverse: bx('#C084FC'),
 
     border: palette.darkBorder,
     borderLight: palette.darkBorderSoft,
 
     success: '#34D399',
     error: '#F87171',
-    warning: '#FBBF24',
+    warning: bx('#FBBF24'),
     info: '#60A5FA',
-    overlay: 'rgba(11,2,20,0.85)',
+    overlay: bx('rgba(11,2,20,0.85)'),
     statusBar: palette.darkBg,
     tabBar: palette.darkSurface,
     inputBg: palette.darkSurfaceElevated,

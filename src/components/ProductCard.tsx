@@ -9,12 +9,13 @@ import { getFirstImageUrl } from '../utils/imageUtils';
 import type { MainStackParamList } from '../navigation/types';
 import { AppIcon, AppGradient } from './common';
 
+import { bx } from '../theme/brand';
 type Props = { product: any; onPress: () => void };
 
 const PRODUCT_BADGES = [
-  { label: 'BESTSELLER', bg: '#BE123C' },
-  { label: 'FEATURED', bg: '#D97706' },
-  { label: 'TRENDING', bg: '#3B0764' },
+  { label: 'BESTSELLER', bg: bx('#BE123C') },
+  { label: 'FEATURED', bg: bx('#D97706') },
+  { label: 'TRENDING', bg: bx('#3B0764') },
 ];
 
 const MEMORY_LOADED_IMAGES = new Set<string>();
@@ -31,7 +32,12 @@ function ProductCardComponent({ product, onPress }: Props) {
   const finalPrice = basePrice - discount;
   const hasDiscount = discount > 0;
   const discountPct = hasDiscount ? Math.round((discount / basePrice) * 100) : 0;
-  const imageUrl = getFirstImageUrl(product);
+  // Card image: backend sends a small WebP copy in `imageUrl` when available.
+  // If it ever fails to load, fall back once to the full-quality original (images[0]).
+  const primaryImageUrl = getFirstImageUrl(product);
+  const originalImageUrl = getFirstImageUrl({ ...product, imageUrl: undefined });
+  const [useOriginalImage, setUseOriginalImage] = useState(false);
+  const imageUrl = useOriginalImage && originalImageUrl ? originalImageUrl : primaryImageUrl;
   const cartItem = items.find(i => String(i.productId) === String(product.id));
   const qtyInCart = cartItem ? cartItem.quantity : 0;
   const wishlisted = isWishlisted(product.id);
@@ -74,13 +80,13 @@ function ProductCardComponent({ product, onPress }: Props) {
 
   const getCustomBadge = (tag: string) => {
     const t = tag.trim().toUpperCase();
-    if (t === 'BESTSELLER' || t === 'BEST SELLER') return { label: 'BESTSELLER', bg: '#BE123C' };
-    if (t === 'FEATURED') return { label: 'FEATURED', bg: '#D97706' };
-    if (t === 'TRENDING') return { label: 'TRENDING', bg: '#3B0764' };
+    if (t === 'BESTSELLER' || t === 'BEST SELLER') return { label: 'BESTSELLER', bg: bx('#BE123C') };
+    if (t === 'FEATURED') return { label: 'FEATURED', bg: bx('#D97706') };
+    if (t === 'TRENDING') return { label: 'TRENDING', bg: bx('#3B0764') };
     if (t === 'HOT' || t === 'HOT DEAL') return { label: 'HOT', bg: '#DC2626' };
     if (t === 'NEW' || t === 'NEW ARRIVAL') return { label: 'NEW', bg: '#059669' };
     if (t === 'EXCLUSIVE') return { label: 'EXCLUSIVE', bg: '#0D9488' };
-    return { label: t, bg: '#3B0764' };
+    return { label: t, bg: bx('#3B0764') };
   };
 
   // Rotating Badge state & animation (every 3 seconds) for products without custom tag
@@ -166,7 +172,12 @@ function ProductCardComponent({ product, onPress }: Props) {
             style={[styles.img, { opacity: fadeImgAnim }]}
             resizeMode="cover"
             onLoad={handleImageLoad}
-            fadeDuration={180}
+            onError={() => {
+              if (!useOriginalImage && originalImageUrl && originalImageUrl !== primaryImageUrl) {
+                setUseOriginalImage(true);
+              }
+            }}
+            fadeDuration={0}
           />
         ) : (
           <View style={[styles.img, { backgroundColor: isDark ? '#18181B' : '#F4F4F5', alignItems: 'center', justifyContent: 'center' }]}>
@@ -223,7 +234,7 @@ function ProductCardComponent({ product, onPress }: Props) {
             <AppIcon
               name={wishlisted ? 'heart' : 'heart-outline'}
               size={18}
-              color={wishlisted ? '#FF4B5C' : (isDark ? '#A1A1AA' : '#71717A')}
+              color={wishlisted ? bx('#FF4B5C') : (isDark ? '#A1A1AA' : '#71717A')}
             />
           </TouchableOpacity>
         </View>
@@ -264,7 +275,7 @@ function ProductCardComponent({ product, onPress }: Props) {
               )}
               {rating > 0 && (
                 <View style={{ flexDirection: 'row', alignItems: 'center', gap: 2 }}>
-                  <AppIcon name="star" size={10} color="#F59E0B" />
+                  <AppIcon name="star" size={10} color={bx('#F59E0B')} />
                   <Text style={{ color: colors.textMuted, fontSize: 10, fontFamily: fontFamily.sansBold }}>
                     {rating.toFixed(1)}
                   </Text>
@@ -315,6 +326,11 @@ function ProductCardComponent({ product, onPress }: Props) {
             ) : (
               <TouchableOpacity
                 onPress={() => {
+                  // Products with sizes (rings etc.): open the product to choose an in-stock size
+                  if (Array.isArray(product.size) && product.size.length > 0) {
+                    onPress();
+                    return;
+                  }
                   addItem({ productId: product.id, name: product.name, price: finalPrice, quantity: 1, image: imageUrl || undefined });
                 }}
                 activeOpacity={0.8}>

@@ -15,11 +15,12 @@ import { useTheme } from '../../context/ThemeContext';
 import { useCart } from '../../context/CartContext';
 import { useAuth } from '../../context/AuthContext';
 import { fetchAddresses } from '../../services/address';
-import { fetchCartEstimation, fetchServerCart, normalizeCartEstimationResponse, removeFromServerCart, removeServerCartItemOrProduct } from '../../services/cart';
+import { fetchServerCart, normalizeCartEstimationResponse } from '../../services/cart';
 import { getFirstImageUrl } from '../../utils/imageUtils';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import type { MainStackParamList } from '../../navigation/types';
 
+import { bx } from '../../theme/brand';
 type Props = { navigation: NativeStackNavigationProp<MainStackParamList, 'Cart'> };
 
 const B2B_MIN_ORDER = 3000;
@@ -77,7 +78,7 @@ function normalizeServerItems(res: any): any[] {
 export function CartScreen({ navigation }: Props) {
   const { theme, isDark } = useTheme();
   const { colors, fontFamily, fontSize, spacing, radius } = theme;
-  const { items: ctxItems, totalItems, updateQty, removeItem } = useCart();
+  const { items: ctxItems, totalItems, updateQty, removeItem, whenSynced, getEstimation } = useCart();
   const { user, isAuthenticated } = useAuth();
   const { show } = useAppModal();
 
@@ -91,7 +92,8 @@ export function CartScreen({ navigation }: Props) {
   const [selectedIds, setSelectedIds] = useState<Set<string>>(new Set());
   const pendingRemovals = useRef<Set<string>>(new Set());
 
-  const isB2bUser = user?.userRole === 2 || user?.roleName === 'B2b Customer';
+  // Tarazuri is a retail-only store: retail price, no MOQ / B2B minimum / B2B shipping for any account
+  const isB2bUser = false;
 
   const getEffectiveUnitPrice = (item: any) => {
     const isB2bProduct = item?.isB2b || item?.isBoth;
@@ -176,21 +178,14 @@ export function CartScreen({ navigation }: Props) {
             idsToRemove.forEach(strPid => pendingRemovals.current.add(strPid));
             setServerItems(prev => prev.filter(i => !idsToRemove.includes(String(i.productId)) && !idsToRemove.includes(String(i.id))));
 
-            const serverPromises: Promise<any>[] = [];
             idsToRemove.forEach(strPid => {
               const itemObj = items.find(i => String(i.productId ?? i.id) === strPid);
               const pIdNum = (itemObj?.productId ?? Number(strPid)) || strPid;
-              removeItem(pIdNum);
-              if (isAuthenticated && user?.id) {
-                const targetCartItemId = itemObj?.cartItemId ?? itemObj?.id ?? pIdNum;
-                serverPromises.push(removeServerCartItemOrProduct(user.id, targetCartItemId, pIdNum));
-              }
+              removeItem(pIdNum); // also removes it on the server (queued, in order)
             });
 
             setSelectedIds(new Set());
-            if (serverPromises.length > 0) {
-              await Promise.allSettled(serverPromises);
-            }
+            await whenSynced();
             idsToRemove.forEach(strPid => pendingRemovals.current.delete(strPid));
             void refreshEstimation(shippingPincode || undefined);
           },
@@ -201,7 +196,7 @@ export function CartScreen({ navigation }: Props) {
 
   const refreshEstimation = async (pincode?: string) => {
     if (!user?.id) return;
-    const estRes = await fetchCartEstimation(user.id, pincode).catch(() => null);
+    const estRes = await getEstimation(pincode).catch(() => null);
     const estimation = normalizeCartEstimationResponse(estRes);
     if (estimation) setEstimation({ ...estimation, addressFound: Boolean(pincode) });
   };
@@ -274,11 +269,8 @@ export function CartScreen({ navigation }: Props) {
           const strPid = String(pId);
           pendingRemovals.current.add(strPid);
           setServerItems(prev => prev.filter(i => String(i.productId) !== strPid && String(i.id) !== strPid));
-          removeItem(pId);
-          if (isAuthenticated && user?.id) {
-            const targetCartItemId = item.cartItemId ?? item.id;
-            await removeServerCartItemOrProduct(user.id, targetCartItemId, pId);
-          }
+          removeItem(pId); // also removes it on the server (queued, in order)
+          await whenSynced();
           pendingRemovals.current.delete(strPid);
           void refreshEstimation(shippingPincode || undefined);
         }},
@@ -475,7 +467,7 @@ export function CartScreen({ navigation }: Props) {
                     Currently unavailable
                   </Text>
                 ) : isLowStock ? (
-                  <Text style={{ color: '#D97706', fontFamily: fontFamily.sans, fontSize: fontSize.xs, marginTop: 4 }}>
+                  <Text style={{ color: bx('#D97706'), fontFamily: fontFamily.sans, fontSize: fontSize.xs, marginTop: 4 }}>
                     Only {item.stockQuantity} left
                   </Text>
                 ) : null}
@@ -632,11 +624,11 @@ export function CartScreen({ navigation }: Props) {
                     style={[
                       styles.checkoutBtn,
                       {
-                        backgroundColor: isDark ? '#2A2242' : '#EDE8F5',
+                        backgroundColor: isDark ? bx('#2A2242') : bx('#EDE8F5'),
                         borderRadius: radius.xl,
                         marginTop: 16,
                         borderWidth: 1,
-                        borderColor: isDark ? 'rgba(168, 85, 247, 0.25)' : 'rgba(124, 58, 237, 0.15)',
+                        borderColor: isDark ? bx('rgba(168, 85, 247, 0.25)') : bx('rgba(124, 58, 237, 0.15)'),
                       },
                     ]}>
                     <Text
@@ -667,7 +659,7 @@ export function CartScreen({ navigation }: Props) {
                       styles.checkoutBtn,
                       {
                         borderRadius: radius.xl,
-                        shadowColor: '#1E0836',
+                        shadowColor: bx('#1E0836'),
                         shadowOffset: { width: 0, height: 4 },
                         shadowOpacity: 0.35,
                         shadowRadius: 8,

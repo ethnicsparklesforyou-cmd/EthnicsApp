@@ -16,6 +16,7 @@ import { AppIcon } from './AppIcon';
 import { AppGradient } from './AppGradient';
 import { AppVersionInfo, openAppStore } from '../../services/appUpdate';
 
+import { bx } from '../../theme/brand';
 const logoImg = require('../../assets/LogoNew.png');
 const { width: W } = Dimensions.get('window');
 
@@ -91,8 +92,8 @@ export function AppUpdateModal({
           style={[
             styles.card,
             {
-              backgroundColor: isDark ? '#150527' : '#FFFFFF',
-              borderColor: isDark ? 'rgba(217, 119, 6, 0.45)' : 'rgba(217, 119, 6, 0.3)',
+              backgroundColor: isDark ? bx('#150527') : '#FFFFFF',
+              borderColor: isDark ? bx('rgba(217, 119, 6, 0.45)') : bx('rgba(217, 119, 6, 0.3)'),
               transform: [{ scale }],
               opacity,
             },
@@ -118,7 +119,7 @@ export function AppUpdateModal({
             style={[
               styles.title,
               {
-                color: isDark ? '#FFFFFF' : '#1E0836',
+                color: isDark ? '#FFFFFF' : bx('#1E0836'),
                 fontFamily: fontFamily.sansBold,
               },
             ]}
@@ -144,8 +145,8 @@ export function AppUpdateModal({
             style={[
               styles.highlightsBox,
               {
-                backgroundColor: isDark ? 'rgba(255, 255, 255, 0.05)' : '#FAF5FF',
-                borderColor: isDark ? 'rgba(255, 255, 255, 0.08)' : '#E9D5FF',
+                backgroundColor: isDark ? 'rgba(255, 255, 255, 0.05)' : bx('#FAF5FF'),
+                borderColor: isDark ? 'rgba(255, 255, 255, 0.08)' : bx('#E9D5FF'),
               },
             ]}
           >
@@ -154,7 +155,7 @@ export function AppUpdateModal({
               <Text
                 style={[
                   styles.highlightText,
-                  { color: isDark ? '#E5E7EB' : '#1E0836', fontFamily: fontFamily.sans },
+                  { color: isDark ? '#E5E7EB' : bx('#1E0836'), fontFamily: fontFamily.sans },
                 ]}
               >
                 Exclusive New Jewellery Collections
@@ -165,7 +166,7 @@ export function AppUpdateModal({
               <Text
                 style={[
                   styles.highlightText,
-                  { color: isDark ? '#E5E7EB' : '#1E0836', fontFamily: fontFamily.sans },
+                  { color: isDark ? '#E5E7EB' : bx('#1E0836'), fontFamily: fontFamily.sans },
                 ]}
               >
                 Smoother experience & faster checkout
@@ -176,7 +177,7 @@ export function AppUpdateModal({
               <Text
                 style={[
                   styles.highlightText,
-                  { color: isDark ? '#E5E7EB' : '#1E0836', fontFamily: fontFamily.sans },
+                  { color: isDark ? '#E5E7EB' : bx('#1E0836'), fontFamily: fontFamily.sans },
                 ]}
               >
                 Special retail offers & discounts
@@ -239,7 +240,7 @@ const styles = StyleSheet.create({
   },
   backdrop: {
     ...StyleSheet.absoluteFill,
-    backgroundColor: 'rgba(11, 2, 20, 0.8)',
+    backgroundColor: bx('rgba(11, 2, 20, 0.8)'),
   },
   card: {
     width: Math.min(W - 40, 370),
@@ -256,9 +257,9 @@ const styles = StyleSheet.create({
     shadowRadius: 20,
   },
   festiveBadge: {
-    backgroundColor: '#FEF3C7',
+    backgroundColor: bx('#FEF3C7'),
     borderWidth: 1,
-    borderColor: '#F59E0B',
+    borderColor: bx('#F59E0B'),
     paddingHorizontal: 12,
     paddingVertical: 4,
     borderRadius: 12,
@@ -267,7 +268,7 @@ const styles = StyleSheet.create({
   festiveBadgeText: {
     fontSize: 10.5,
     fontWeight: '800',
-    color: '#B45309',
+    color: bx('#B45309'),
     letterSpacing: 0.8,
   },
   logoContainer: {
@@ -281,12 +282,12 @@ const styles = StyleSheet.create({
     height: 96,
     borderRadius: 48,
     borderWidth: 2,
-    borderColor: '#D97706',
+    borderColor: bx('#D97706'),
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: '#1E0836',
+    backgroundColor: bx('#1E0836'),
     overflow: 'hidden',
-    shadowColor: '#F59E0B',
+    shadowColor: bx('#F59E0B'),
     shadowOffset: { width: 0, height: 4 },
     shadowOpacity: 0.4,
     shadowRadius: 10,
@@ -300,12 +301,12 @@ const styles = StyleSheet.create({
   versionPill: {
     position: 'absolute',
     bottom: -6,
-    backgroundColor: '#4C1D95',
+    backgroundColor: bx('#4C1D95'),
     paddingHorizontal: 10,
     paddingVertical: 2,
     borderRadius: 10,
     borderWidth: 1,
-    borderColor: '#C084FC',
+    borderColor: bx('#C084FC'),
   },
   versionPillText: {
     color: '#FFFFFF',
@@ -351,7 +352,7 @@ const styles = StyleSheet.create({
     width: '100%',
     borderRadius: 14,
     overflow: 'hidden',
-    shadowColor: '#4C1D95',
+    shadowColor: bx('#4C1D95'),
     shadowOffset: { width: 0, height: 4 },
     shadowOpacity: 0.35,
     shadowRadius: 8,

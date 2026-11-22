@@ -1,4 +1,5 @@
 import { API_BASE_URL } from './api';
+import { apiFetch } from './http';
 
 export type PromoTickerItem = {
   id?: number;
@@ -32,7 +33,7 @@ export const DEFAULT_RETAIL_PROMO_ITEMS: PromoTickerItem[] = [
 export async function fetchActivePromoTicker(appType: string = 'retail'): Promise<PromoTickerItem[]> {
   try {
     const url = `${API_BASE_URL}promo-ticker?app=${appType}`;
-    const response = await fetch(url, {
+    const response = await apiFetch(url, {
       method: 'GET',
       headers: { 'Content-Type': 'application/json' },
     });

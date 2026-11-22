@@ -29,6 +29,7 @@ import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import type { RouteProp } from '@react-navigation/native';
 import type { MainStackParamList } from '../../navigation/types';
 
+import { bx } from '../../theme/brand';
 const { width: W, height: H } = Dimensions.get('window');
 const HERO_H = Math.round(W * 1.08);
 
@@ -98,9 +99,16 @@ export function ProductDetailScreen({ navigation, route }: Props) {
   const hasDiscount = rawDiscount > 0 && originalPrice > price;
   const discountPct = hasDiscount ? Math.round((rawDiscount / originalPrice) * 100) : 0;
   const savings = rawDiscount;
-  const stockQty = typeof product?.stockQuantity === 'number'
-    ? product.stockQuantity
-    : (parseInt(String(product?.stockQuantity || '0'), 10) || 0);
+  // Size-tracked products (rings etc.): the selected size's stock; otherwise the product stock.
+  // The server only sends sizes that are in stock, so sold-out sizes are never offered.
+  const selectedSizeEntry = product?.sizeStockTracked
+    ? (product?.size || []).find((s: any) => String(s.name) === String(selectedSize))
+    : null;
+  const stockQty = selectedSizeEntry
+    ? Number(selectedSizeEntry.stockQuantity) || 0
+    : typeof product?.stockQuantity === 'number'
+      ? product.stockQuantity
+      : (parseInt(String(product?.stockQuantity || '0'), 10) || 0);
   const outOfStock = stockQty <= 0;
 
   const currentInCart = cartItem?.quantity || 0;
@@ -267,7 +275,7 @@ export function ProductDetailScreen({ navigation, route }: Props) {
           style={[
             styles.floatingNavBtn,
             {
-              backgroundColor: isDark ? 'rgba(24, 20, 36, 0.82)' : 'rgba(255, 255, 255, 0.88)',
+              backgroundColor: isDark ? bx('rgba(24, 20, 36, 0.82)') : 'rgba(255, 255, 255, 0.88)',
               borderColor: isDark ? 'rgba(255, 255, 255, 0.12)' : 'rgba(0, 0, 0, 0.08)',
               borderRadius: radius.full,
             }
@@ -284,7 +292,7 @@ export function ProductDetailScreen({ navigation, route }: Props) {
             style={[
               styles.floatingNavBtn,
               {
-                backgroundColor: isDark ? 'rgba(24, 20, 36, 0.82)' : 'rgba(255, 255, 255, 0.88)',
+                backgroundColor: isDark ? bx('rgba(24, 20, 36, 0.82)') : 'rgba(255, 255, 255, 0.88)',
                 borderColor: isDark ? 'rgba(255, 255, 255, 0.12)' : 'rgba(0, 0, 0, 0.08)',
                 borderRadius: radius.full,
               }
@@ -298,7 +306,7 @@ export function ProductDetailScreen({ navigation, route }: Props) {
       <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingBottom: 130 }}>
 
         {/* ── Hero Swipable Image Gallery ── */}
-        <View style={[styles.heroContainer, { backgroundColor: isDark ? '#1C1929' : '#F7F4EF', height: HERO_H }]}>
+        <View style={[styles.heroContainer, { backgroundColor: isDark ? bx('#1C1929') : bx('#F7F4EF'), height: HERO_H }]}>
           {images.length > 0 ? (
             <FlatList
               ref={galleryListRef}
@@ -478,6 +486,11 @@ export function ProductDetailScreen({ navigation, route }: Props) {
                   );
                 })}
               </View>
+              {selectedSizeEntry && stockQty > 0 && stockQty <= 5 && (
+                <Text style={{ color: colors.warning, fontFamily: fontFamily.sansMedium, fontSize: 12, marginTop: 8 }}>
+                  Only {stockQty} left in size {selectedSize}
+                </Text>
+              )}
             </View>
           )}
 
@@ -678,7 +691,7 @@ export function ProductDetailScreen({ navigation, route }: Props) {
                   CUSTOMER RATINGS & REVIEWS
                 </Text>
                 <View style={{ flexDirection: 'row', alignItems: 'center', backgroundColor: colors.surfaceElevated, paddingHorizontal: 8, paddingVertical: 4, borderRadius: radius.md, borderWidth: 1, borderColor: colors.border }}>
-                  <AppIcon name="star" size={14} color="#F59E0B" />
+                  <AppIcon name="star" size={14} color={bx('#F59E0B')} />
                   <Text style={{ color: colors.textPrimary, fontFamily: fontFamily.sansBold, fontSize: 13, marginLeft: 4 }}>
                     {parseFloat(product.avgRating).toFixed(1)} / 5
                   </Text>
@@ -717,7 +730,7 @@ export function ProductDetailScreen({ navigation, route }: Props) {
           style={[
             styles.bottomBar,
             {
-              backgroundColor: isDark ? '#1C1929' : '#FFFFFF',
+              backgroundColor: isDark ? bx('#1C1929') : '#FFFFFF',
               borderTopColor: colors.border,
               paddingBottom: Math.max(insets.bottom, 14),
             }
@@ -790,7 +803,7 @@ export function ProductDetailScreen({ navigation, route }: Props) {
                   {
                     borderRadius: radius.lg,
                     opacity: (outOfStock || isMaxInCart) ? 0.6 : 1,
-                    shadowColor: '#1E0836',
+                    shadowColor: bx('#1E0836'),
                     shadowOffset: { width: 0, height: 3 },
                     shadowOpacity: 0.35,
                     shadowRadius: 6,
@@ -1188,7 +1201,7 @@ const styles = StyleSheet.create({
     backgroundColor: '#16151E',
   },
   viewerThumbActive: {
-    borderColor: '#4C1D95',
+    borderColor: bx('#4C1D95'),
     borderWidth: 2,
   },
   viewerThumbImg: {

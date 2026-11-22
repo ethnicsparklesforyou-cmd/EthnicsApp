@@ -3,6 +3,7 @@ import { Modal, Pressable, StyleSheet, Text, TouchableOpacity, View } from 'reac
 import { AppIcon } from './AppIcon';
 import { useTheme } from '../../context/ThemeContext';
 
+import { bx } from '../../theme/brand';
 export type ModalType = 'info' | 'success' | 'error' | 'warning' | 'confirm';
 
 export interface ModalAction {
@@ -59,9 +60,9 @@ const TYPE_CONFIG: Record<
   },
   warning: {
     icon: 'alert',
-    accent: '#D97706',
-    bg: '#FFFBEB',
-    border: '#FDE68A',
+    accent: bx('#D97706'),
+    bg: bx('#FFFBEB'),
+    border: bx('#FDE68A'),
   },
   confirm: {
     icon: 'help-circle',

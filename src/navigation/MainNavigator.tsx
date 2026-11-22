@@ -21,6 +21,7 @@ import { AppIcon } from '../components/common';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import type { MainStackParamList, TabParamList } from './types';
 
+import { bx } from '../theme/brand';
 const Tab = createBottomTabNavigator<TabParamList>();
 const Stack = createNativeStackNavigator<MainStackParamList>();
 
@@ -45,7 +46,7 @@ function HomeTabs() {
           paddingBottom: bottomPadding,
           paddingTop: 8,
           elevation: 16,
-          shadowColor: '#1E0836',
+          shadowColor: bx('#1E0836'),
           shadowOffset: { width: 0, height: -3 },
           shadowOpacity: 0.08,
           shadowRadius: 12,

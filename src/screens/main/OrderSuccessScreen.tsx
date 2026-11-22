@@ -6,6 +6,7 @@ import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import type { RouteProp } from '@react-navigation/native';
 import type { MainStackParamList } from '../../navigation/types';
 
+import { bx } from '../../theme/brand';
 type Props = {
   navigation: NativeStackNavigationProp<MainStackParamList, 'OrderSuccess'>;
   route: RouteProp<MainStackParamList, 'OrderSuccess'>;
@@ -45,8 +46,8 @@ export function OrderSuccessScreen({ navigation, route }: Props) {
           <View style={[styles.divider, { backgroundColor: colors.border }]} />
           <View style={styles.orderRow}>
             <Text style={{ color: colors.textMuted, fontFamily: fontFamily.sans, fontSize: fontSize.sm }}>Payment</Text>
-            <View style={[styles.payPill, { backgroundColor: isCod ? '#FFFBEB' : '#EFF6FF', borderRadius: radius.sm }]}>
-              <Text style={{ color: isCod ? '#92400E' : '#1E40AF', fontFamily: fontFamily.sansBold, fontSize: fontSize.xs }}>
+            <View style={[styles.payPill, { backgroundColor: isCod ? bx('#FFFBEB') : '#EFF6FF', borderRadius: radius.sm }]}>
+              <Text style={{ color: isCod ? bx('#92400E') : '#1E40AF', fontFamily: fontFamily.sansBold, fontSize: fontSize.xs }}>
                 {isCod ? 'Cash on Delivery' : 'Online Payment'}
               </Text>
             </View>

@@ -20,7 +20,7 @@ import { useTheme } from '../../context/ThemeContext';
 import { useCart } from '../../context/CartContext';
 import { useAuth } from '../../context/AuthContext';
 import { fetchAddresses, createAddress } from '../../services/address';
-import { fetchCartEstimation, applyCoupon, clearServerCart, normalizeCartEstimationResponse, fetchServerCart } from '../../services/cart';
+import { applyCoupon, clearServerCart, normalizeCartEstimationResponse, fetchServerCart } from '../../services/cart';
 import { fetchActiveCoupons } from '../../services/products';
 import { verifyContactCheckout, verifyEmailCheckout, checkoutOrder, cancelPayment, createCodChargeOrder } from '../../services/order';
 import { updateUser as updateUserApi } from '../../services/user';
@@ -30,6 +30,7 @@ import type { MainStackParamList } from '../../navigation/types';
 
 import RazorpayCheckout from 'react-native-razorpay';
 
+import { bx } from '../../theme/brand';
 const { width: W } = Dimensions.get('window');
 const RAZORPAY_KEY = 'rzp_live_SFvkkQiyUi8jlv';
 const B2B_MIN_ORDER = 3000;
@@ -69,7 +70,7 @@ export function CheckoutScreen({ navigation }: Props) {
   const insets = useSafeAreaInsets();
   const { theme, isDark } = useTheme();
   const { colors, fontFamily, fontSize, spacing, radius } = theme;
-  const { items, updateQty, removeItem, clearCart } = useCart();
+  const { items, updateQty, removeItem, clearCart, syncWithServer, getEstimation } = useCart();
   const { user, token, updateUser } = useAuth();
   const { show } = useAppModal();
 
@@ -114,7 +115,7 @@ export function CheckoutScreen({ navigation }: Props) {
 
   const refreshEstimation = async (pincode?: string) => {
     if (!user?.id) return;
-    const res = await fetchCartEstimation(user.id, pincode).catch(() => null);
+    const res = await getEstimation(pincode).catch(() => null);
     const nextEstimation = normalizeCartEstimationResponse(res);
     if (nextEstimation) setEstimation({ ...nextEstimation, addressFound: Boolean(pincode) });
   };
@@ -307,7 +308,8 @@ export function CheckoutScreen({ navigation }: Props) {
     }
   };
 
-  const isB2bUser = user?.userRole === 2 || user?.roleName === 'B2b Customer';
+  // Tarazuri is a retail-only store: retail price, no MOQ / B2B minimum / B2B shipping for any account
+  const isB2bUser = false;
 
   // Build merged display items with accurate pricing
   const serverItemMap = useMemo(() => {
@@ -570,6 +572,16 @@ export function CheckoutScreen({ navigation }: Props) {
       } catch {}
     }
 
+    // The server charges its own copy of the bag — make sure it matches what the customer sees
+    setPlacing(true);
+    const sync = await syncWithServer().catch(() => ({ inSync: true } as { inSync: boolean; message?: string }));
+    setPlacing(false);
+    if (!sync.inSync) {
+      await loadData();
+      show({ type: 'warning', title: 'Bag Updated', message: sync.message || 'Your bag changed. Please review it before paying.' });
+      return;
+    }
+
     if (paymentMethod === 'cod') {
       await handleCodOrderFlow();
       return;
@@ -626,8 +638,10 @@ export function CheckoutScreen({ navigation }: Props) {
         codChargeRazorpaySignature: paymentResult.razorpay_signature,
       });
 
-      if (checkoutRes?.status === 400 || checkoutRes?.success === false) {
-        throw new Error(checkoutRes?.statusMessage || checkoutRes?.message || 'Failed to complete COD order');
+      if (checkoutRes?.status === 400 || checkoutRes?.status === 500 || checkoutRes?.success === false) {
+        const refunded = Boolean(checkoutRes?.data?.codChargeRefunded);
+        const msg = checkoutRes?.statusMessage || checkoutRes?.message || 'Failed to complete COD order';
+        throw new Error(refunded || /refund/i.test(msg) ? msg : `${msg}. If the COD booking charge was deducted, contact support with your payment ID ${paymentResult.razorpay_payment_id}.`);
       }
 
       await clearServerCart(estimation?.cartId || null).catch(() => { });
@@ -832,7 +846,7 @@ export function CheckoutScreen({ navigation }: Props) {
                   {
                     fontFamily: fontFamily.sansBold,
                     backgroundColor: colors.surfaceElevated,
-                    borderColor: (!profileName.trim() || profileName.trim().toLowerCase() === 'customer') ? '#F59E0B' : colors.border,
+                    borderColor: (!profileName.trim() || profileName.trim().toLowerCase() === 'customer') ? bx('#F59E0B') : colors.border,
                     color: colors.textPrimary,
                   }
                 ]}
@@ -861,7 +875,7 @@ export function CheckoutScreen({ navigation }: Props) {
             {nameSavedSuccess ? (
               <Text style={styles.nameSavedSuccessText}>✓ Recipient name saved successfully!</Text>
             ) : (!profileName.trim() || profileName.trim().toLowerCase() === 'customer') ? (
-              <Text style={{ color: '#D97706', fontFamily: fontFamily.sans, fontSize: 11, marginTop: 4 }}>
+              <Text style={{ color: bx('#D97706'), fontFamily: fontFamily.sans, fontSize: 11, marginTop: 4 }}>
                 * Full name is required on the courier shipping label.
               </Text>
             ) : null}
@@ -1167,25 +1181,25 @@ export function CheckoutScreen({ navigation }: Props) {
                 styles.paymentOptionCard,
                 {
                   borderColor: paymentMethod === 'cod'
-                    ? (isDark ? '#F59E0B' : '#D97706')
-                    : (isDark ? '#4A351D' : '#E8D2B5'),
+                    ? (isDark ? bx('#F59E0B') : bx('#D97706'))
+                    : (isDark ? bx('#4A351D') : bx('#E8D2B5')),
                   backgroundColor: paymentMethod === 'cod'
-                    ? (isDark ? '#2B1A06' : '#FEF8EE')
-                    : (isDark ? '#1C160F' : '#FFFDF9'),
+                    ? (isDark ? bx('#2B1A06') : bx('#FEF8EE'))
+                    : (isDark ? bx('#1C160F') : bx('#FFFDF9')),
                   borderWidth: paymentMethod === 'cod' ? 1.8 : 1.5,
                   marginTop: 10,
                 }
               ]}
             >
-              <View style={[styles.customRadioCircle, { borderColor: paymentMethod === 'cod' ? (isDark ? '#F59E0B' : '#D97706') : (isDark ? '#5A4329' : '#C7A981') }]}>
-                {paymentMethod === 'cod' && <View style={[styles.customRadioDot, { backgroundColor: isDark ? '#F59E0B' : '#D97706' }]} />}
+              <View style={[styles.customRadioCircle, { borderColor: paymentMethod === 'cod' ? (isDark ? bx('#F59E0B') : bx('#D97706')) : (isDark ? bx('#5A4329') : bx('#C7A981')) }]}>
+                {paymentMethod === 'cod' && <View style={[styles.customRadioDot, { backgroundColor: isDark ? bx('#F59E0B') : bx('#D97706') }]} />}
               </View>
               <View style={{ flex: 1, marginLeft: 12 }}>
                 <View style={styles.paymentMethodTitleRow}>
                   <Text style={[styles.paymentOptionTitle, { color: colors.textPrimary, fontFamily: fontFamily.sansBold }]}>Cash on Delivery</Text>
-                  <View style={[styles.codBadge, { backgroundColor: isDark ? '#3D1A04' : '#FEF3C7', borderColor: isDark ? '#78350F' : '#FDE68A' }]}>
-                    <AppIcon name="truck-delivery-outline" size={10} color={isDark ? '#FBBF24' : '#B45309'} />
-                    <Text style={[styles.codBadgeText, { color: isDark ? '#FDE68A' : '#B45309' }]}>PAY ON DELIVERY</Text>
+                  <View style={[styles.codBadge, { backgroundColor: isDark ? bx('#3D1A04') : bx('#FEF3C7'), borderColor: isDark ? bx('#78350F') : bx('#FDE68A') }]}>
+                    <AppIcon name="truck-delivery-outline" size={10} color={isDark ? bx('#FBBF24') : bx('#B45309')} />
+                    <Text style={[styles.codBadgeText, { color: isDark ? bx('#FDE68A') : bx('#B45309') }]}>PAY ON DELIVERY</Text>
                   </View>
                 </View>
                 <Text style={[styles.paymentOptionSub, { color: colors.textMuted, fontFamily: fontFamily.sans }]}>
@@ -1272,9 +1286,9 @@ export function CheckoutScreen({ navigation }: Props) {
                     style={[
                       styles.couponApplyButton,
                       {
-                        backgroundColor: isDark ? '#2A2242' : '#EDE8F5',
+                        backgroundColor: isDark ? bx('#2A2242') : bx('#EDE8F5'),
                         borderWidth: 1,
-                        borderColor: isDark ? 'rgba(168, 85, 247, 0.25)' : 'rgba(124, 58, 237, 0.15)',
+                        borderColor: isDark ? bx('rgba(168, 85, 247, 0.25)') : bx('rgba(124, 58, 237, 0.15)'),
                       },
                     ]}
                   >
@@ -1325,8 +1339,8 @@ export function CheckoutScreen({ navigation }: Props) {
                                 {c.code}
                               </Text>
                             </View>
-                            <View style={[styles.discountTagPill, { backgroundColor: '#FFEDD5' }]}>
-                              <Text style={[styles.discountTagText, { color: '#C2410C', fontFamily: fontFamily.sansBold }]}>
+                            <View style={[styles.discountTagPill, { backgroundColor: bx('#FFEDD5') }]}>
+                              <Text style={[styles.discountTagText, { color: bx('#C2410C'), fontFamily: fontFamily.sansBold }]}>
                                 {discountLabel}
                               </Text>
                             </View>
@@ -1470,7 +1484,7 @@ export function CheckoutScreen({ navigation }: Props) {
           {isB2bBelowMinOrder && (
             <View style={styles.b2bNoticeCard}>
               <View style={styles.b2bNoticeHeaderRow}>
-                <AppIcon name="lock" size={15} color="#D97706" />
+                <AppIcon name="lock" size={15} color={bx('#D97706')} />
                 <Text style={styles.b2bNoticeCardTitle}>Wholesale Minimum: ₹{B2B_MIN_ORDER.toLocaleString('en-IN')}</Text>
               </View>
               <Text style={styles.b2bNoticeCardSub}>
@@ -1530,9 +1544,9 @@ export function CheckoutScreen({ navigation }: Props) {
               style={[
                 styles.bottomCtaBtn,
                 {
-                  backgroundColor: isDark ? '#2A2242' : '#EDE8F5',
+                  backgroundColor: isDark ? bx('#2A2242') : bx('#EDE8F5'),
                   borderWidth: 1,
-                  borderColor: isDark ? 'rgba(168, 85, 247, 0.25)' : 'rgba(124, 58, 237, 0.15)',
+                  borderColor: isDark ? bx('rgba(168, 85, 247, 0.25)') : bx('rgba(124, 58, 237, 0.15)'),
                 }
               ]}
             >
@@ -1560,7 +1574,7 @@ export function CheckoutScreen({ navigation }: Props) {
               style={[
                 styles.bottomCtaBtn,
                 {
-                  shadowColor: '#1E0836',
+                  shadowColor: bx('#1E0836'),
                   shadowOffset: { width: 0, height: 4 },
                   shadowOpacity: 0.35,
                   shadowRadius: 8,
@@ -1906,11 +1920,11 @@ const styles = StyleSheet.create({
   },
   nameAlertTitle: {
     fontSize: 13,
-    color: '#92400E',
+    color: bx('#92400E'),
   },
   nameAlertSub: {
     fontSize: 11,
-    color: '#B45309',
+    color: bx('#B45309'),
     marginTop: 1,
   },
   nameInputRow: {
@@ -2421,9 +2435,9 @@ const styles = StyleSheet.create({
 
   /* B2B Minimum Order */
   b2bNoticeCard: {
-    backgroundColor: '#FEF3C7',
+    backgroundColor: bx('#FEF3C7'),
     borderWidth: 1,
-    borderColor: '#FCD34D',
+    borderColor: bx('#FCD34D'),
     borderRadius: 10,
     padding: 12,
     marginTop: 12,
@@ -2434,25 +2448,25 @@ const styles = StyleSheet.create({
     gap: 5,
   },
   b2bNoticeCardTitle: {
-    color: '#92400E',
+    color: bx('#92400E'),
     fontSize: 12.5,
     fontWeight: '700',
   },
   b2bNoticeCardSub: {
-    color: '#B45309',
+    color: bx('#B45309'),
     fontSize: 11.5,
     marginTop: 2,
   },
   b2bProgressTrack: {
     height: 5,
-    backgroundColor: '#FDE68A',
+    backgroundColor: bx('#FDE68A'),
     borderRadius: 3,
     marginTop: 6,
     overflow: 'hidden',
   },
   b2bProgressFill: {
     height: '100%',
-    backgroundColor: '#D97706',
+    backgroundColor: bx('#D97706'),
   },
 
   /* Trust Badges */

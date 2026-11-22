@@ -1,6 +1,7 @@
 import React, { useEffect, useRef } from 'react';
 import { Animated, Easing, Image, StatusBar, StyleSheet, Text, View, Dimensions, useColorScheme } from 'react-native';
 
+import { bx } from '../../theme/brand';
 const logoImg = require('../../assets/LogoNew.png');
 const { width: W, height: H } = Dimensions.get('window');
 
@@ -163,7 +164,7 @@ const styles = StyleSheet.create({
     left: 0,
     right: 0,
     bottom: 0,
-    backgroundColor: 'rgba(46, 8, 84, 0.04)',
+    backgroundColor: bx('rgba(46, 8, 84, 0.04)'),
   },
   gradientOverlay: {
     flex: 1,
@@ -179,21 +180,21 @@ const styles = StyleSheet.create({
     height: 400,
     top: -100,
     right: -100,
-    backgroundColor: '#3B0764',
+    backgroundColor: bx('#3B0764'),
   },
   decorCircle2: {
     width: 300,
     height: 300,
     bottom: -80,
     left: -80,
-    backgroundColor: '#2E0854',
+    backgroundColor: bx('#2E0854'),
   },
   decorCircle3: {
     width: 200,
     height: 200,
     top: '50%',
     left: -50,
-    backgroundColor: '#4C1D95',
+    backgroundColor: bx('#4C1D95'),
   },
   contentWrapper: {
     flex: 1,
@@ -214,14 +215,14 @@ const styles = StyleSheet.create({
     gap: 8,
   },
   brandName: {
-    color: '#1E0836',
+    color: bx('#1E0836'),
     fontSize: 24,
     fontWeight: '700',
     letterSpacing: 3,
     textAlign: 'center',
   },
   tagline: {
-    color: '#4C1D95',
+    color: bx('#4C1D95'),
     fontSize: 12,
     fontWeight: '500',
     letterSpacing: 2,
@@ -244,7 +245,7 @@ const styles = StyleSheet.create({
     width: 8,
     height: 8,
     borderRadius: 4,
-    backgroundColor: '#3B0764',
+    backgroundColor: bx('#3B0764'),
   },
   dot1: {
     opacity: 0.4,

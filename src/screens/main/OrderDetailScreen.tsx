@@ -11,6 +11,7 @@ import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import type { RouteProp } from '@react-navigation/native';
 import type { MainStackParamList } from '../../navigation/types';
 
+import { bx } from '../../theme/brand';
 type Props = {
   navigation: NativeStackNavigationProp<MainStackParamList, 'OrderDetail'>;
   route: RouteProp<MainStackParamList, 'OrderDetail'>;
@@ -280,7 +281,7 @@ export function OrderDetailScreen({ navigation, route }: Props) {
                               [pid]: { ...(prev[pid] ?? { rating: 0, reviewText: '' }), rating: star },
                             }))}
                           >
-                            <Text style={{ color: star <= draft.rating ? '#F59E0B' : colors.border, fontSize: 22 }}>★</Text>
+                            <Text style={{ color: star <= draft.rating ? bx('#F59E0B') : colors.border, fontSize: 22 }}>★</Text>
                           </TouchableOpacity>
                         ))}
                       </View>
@@ -422,7 +423,7 @@ export function OrderDetailScreen({ navigation, route }: Props) {
                 styles.downloadBtn,
                 {
                   borderRadius: radius.lg,
-                  shadowColor: '#1E0836',
+                  shadowColor: bx('#1E0836'),
                   shadowOffset: { width: 0, height: 3 },
                   shadowOpacity: 0.28,
                   shadowRadius: 8,
