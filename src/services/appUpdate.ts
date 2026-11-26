@@ -2,7 +2,7 @@ import { Linking, Platform } from 'react-native';
 import { API_BASE_URL } from './api';
 import { apiFetch } from './http';
 
-export const CURRENT_APP_VERSION = '1.0.13';
+export const CURRENT_APP_VERSION = '1.0.14';
 
 export interface AppVersionInfo {
   latestVersion: string;
@@ -17,16 +17,16 @@ export interface AppVersionInfo {
 }
 
 export const DEFAULT_RETAIL_VERSION_CONFIG: AppVersionInfo = {
-  latestVersion: '1.0.13',
-  minVersion: '1.0.12',
+  latestVersion: '1.0.14',
+  minVersion: '1.0.13',
   forceUpdate: false,
   title: 'New Update Available! ✨',
   message:
     'A new version of Tarazuri is available with our latest jewellery collection and improved shopping experience. Please update your app now.',
-  playStoreUrl: 'market://details?id=com.tarazuri.app',
-  playStoreWebUrl: 'https://play.google.com/store/apps/details?id=com.tarazuri.app',
-  appStoreUrl: 'itms-apps://apps.apple.com/app/id6738914652',
-  appStoreWebUrl: 'https://apps.apple.com/in/app/tarazuri/id6738914652',
+  playStoreUrl: 'market://details?id=com.ethnicsparkles.retail',
+  playStoreWebUrl: 'https://play.google.com/store/apps/details?id=com.ethnicsparkles.retail',
+  appStoreUrl: 'itms-apps://apps.apple.com/app/id6804212095',
+  appStoreWebUrl: 'https://apps.apple.com/in/app/tarazuri/id6804212095',
 };
 
 /**
