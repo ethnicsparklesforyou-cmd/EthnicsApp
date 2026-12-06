@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Tint of the push-notification icon and app name in the notification shade -->
+    <color name="notification_accent">#2E0854</color>
+    <!-- Behind the adaptive launcher icon (matches the logo's edge) -->
+    <color name="ic_launcher_background">#4B1652</color>
+</resources>
