@@ -10,7 +10,7 @@ on:
 jobs:
   build-and-upload:
     name: Build & Upload to App Store
-    runs-on: macos-26
+    runs-on: macos-15-intel
 
     steps:
       - name: Checkout code
